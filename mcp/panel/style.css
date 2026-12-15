@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f2f3f5;
+  --surface: #fff;
+  --line: #c5cbd6;
+  --ink: #171b24;
+  --muted: #555f73;
+  --accent: #287a4c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0d12;
+    --surface: #151922;
+    --line: #36404f;
+    --ink: #f1f3f5;
+    --muted: #a8b3c4;
+    --accent: #6bd69b;
+  }
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif }
+main { width: min(100% - 32px, 740px); margin: 0 auto; padding: 24px 0 48px }
+header { font-weight: 650 }
+header span, .muted, small { color: var(--muted) }
+h1 { margin: 24px 0 16px; font-size: clamp(26px, 6vw, 36px); letter-spacing: -.04em }
+h2 { margin: 0 0 8px; font-size: 17px }
+p { margin: 0 }
+small { display: block }
+a { color: var(--accent) }
+ul, ol { margin: 0; padding: 0; list-style: none }
+.card { margin-top: 12px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px }
+.card li { padding: 12px 0; overflow-wrap: anywhere }
+.card li + li { border-top: 1px solid var(--line) }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+.button, button {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px;
+  color: var(--ink); font: inherit; text-decoration: none; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 7px; cursor: pointer
+}
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; margin-top: 8px }
+.comparison > div { background: var(--bg); padding: 8px; border-radius: 6px }
+.notes { white-space: pre-wrap }
